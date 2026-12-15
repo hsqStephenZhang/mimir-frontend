@@ -1,6 +1,5 @@
 import torch
-import mim
-from mimir_frontend.utils import model_to_mimir
+from mimir_frontend.io import model_to_mimir
 
 def test_mimir_module_generation():
     class SimpleModel(torch.nn.Module):

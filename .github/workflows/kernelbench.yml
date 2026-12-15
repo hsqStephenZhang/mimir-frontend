@@ -7,7 +7,7 @@ on:
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/master' }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master' }}
 
 jobs:
   kernelbench:
@@ -116,9 +116,7 @@ jobs:
 
       - name: Build MimIR and install frontend
         shell: bash
-        run: |
-          ./scripts/bootstrap_mimir.sh
-          uv pip install einops pyyaml
+        run: ./scripts/bootstrap_mimir.sh
 
       - name: Run ${{ matrix.level }} size16
         shell: bash

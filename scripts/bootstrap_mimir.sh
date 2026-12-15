@@ -10,12 +10,18 @@ git -C "${ROOT_DIR}" submodule update --init --recursive
 # MimIR discovers plugins under extra/ at configure time; the frontend's torch dialect and runtime checks live there.
 fetch_plugin() {
     local dir="${MIMIR_DIR}/extra/$1"
-    [[ -d "${dir}/.git" ]] || git clone "$2" "${dir}"
+    if [[ -e "${dir}/.git" ]]; then
+        git -C "${dir}" remote set-url origin "$2"
+    else
+        git clone "$2" "${dir}"
+    fi
     git -C "${dir}" fetch -q origin "$3"
     git -C "${dir}" checkout -q --detach FETCH_HEAD
 }
-fetch_plugin torch   https://github.com/hsqStephenZhang/mimir-torch-plugin.git   "${MIMIR_TORCH_PLUGIN_REF:-nominal}"
-fetch_plugin runtime https://github.com/hsqStephenZhang/mimir-runtime-plugin.git "${MIMIR_RUNTIME_PLUGIN_REF:-feat/ll-emit}"
+TORCH_PLUGIN_URL="${MIMIR_TORCH_PLUGIN_URL:-https://github.com/hsqStephenZhang/mimir-torch-plugin.git}"
+RUNTIME_PLUGIN_URL="${MIMIR_RUNTIME_PLUGIN_URL:-https://github.com/hsqStephenZhang/mimir-runtime-plugin.git}"
+fetch_plugin torch   "${TORCH_PLUGIN_URL}"   "${MIMIR_TORCH_PLUGIN_REF:-nominal}"
+fetch_plugin runtime "${RUNTIME_PLUGIN_URL}" "${MIMIR_RUNTIME_PLUGIN_REF:-feat/ll-emit}"
 
 if [[ ! -d "${ROOT_DIR}/.venv" ]]; then
     uv venv --python 3.14
@@ -61,4 +67,4 @@ mim = ["*.so", "*.pyd", "*.dll", "*.pyi", "py.typed", "plug/**/*"]
 EOF
 
 cd "${ROOT_DIR}"
-uv sync --reinstall-package mim
+uv sync --all-groups --reinstall-package mim

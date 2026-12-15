@@ -7,7 +7,7 @@ A PyTorch FX graph importer for MimIR.
 This project vendors its tested MimIR revision as a submodule. Clone with submodules:
 
 ```bash
-git clone --recursive git@github.com:hsqStephenZhang/mimir-frontend.git
+git clone --recursive https://github.com/mimir/mimir-frontend.git
 cd mimir-frontend
 ```
 
@@ -143,41 +143,13 @@ Level 2; the remaining Level 2 failure is documented in
 `docs/kernelbench_level2_report.md`. Level 3 and 4 details are in the
 other `docs/kernelbench_level*_report.md` files.
 
-## Fresh Clone Smoke Test
-
-The expected mentor workflow is:
-
-```bash
-git clone --recursive git@github.com:hsqStephenZhang/mimir-frontend.git
-cd mimir-frontend
-./scripts/bootstrap_mimir.sh
-uv run --no-sync python -c 'import mim; print("mim import ok")'
-uv run --no-sync pytest -q
-```
-
-This was verified from a clean clone with:
-
-```text
-166 passed, 6 skipped
-```
-
-If pytest reports a cache warning about `.pytest_cache` under a sandboxed runner,
-it is an environment permission warning and does not affect the test result.
-
 ## Architecture
 
-- `src/mimir_frontend/translator.py`: The core `FXGraphTranslator` class.
-- `src/mimir_frontend/operators.py`: MimIR operator definitions using the Python bindings.
-- `tests/test_basic.py`: Basic verification tests.
+See [`docs/architecture.md`](docs/architecture.md) for details on the compilation pipeline, shape and symbolic-dimension invariants, and the native JIT ABI.
 
-## Operator Support
-
-Currently supports:
-- `torch.add`, `torch.mul`, `torch.sub`, `torch.div`
-- `torch.relu`
-- Basic shape propagation
-
-TODO:
-- Comprehensive `reduce_sum` implementation.
-- `pooling` (pad + reduce + elementwise).
-- Dynamic shape handling refinements.
+- `src/mimir_frontend/ir/`: MimIR types, shape algebra, symbolic `Nat` bindings, and compile phase pipelines.
+- `src/mimir_frontend/ops/`: Modular `OperatorLibrary` mapping PyTorch ops to MimIR `torch` and `tensor` plugin axioms.
+- `src/mimir_frontend/frontend/`: Declarative FX target registry, argument converters, and `FXGraphTranslator`.
+- `src/mimir_frontend/backend/`: `torch.compile` `"mimir"` backend, atomic JIT cache, ctypes runtime marshaling, and diagnostics/profiling.
+- `src/mimir_frontend/io/`: Declarative `.mim` model export (`models/`) and Inductor `fx_graph_readable.py` importer.
+- `scripts/`: Bootstrap script, backend benchmarker, and subprocess-isolated KernelBench runner.

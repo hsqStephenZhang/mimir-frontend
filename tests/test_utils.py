@@ -2,7 +2,7 @@ import torch
 from torch import fx
 from torch._subclasses.fake_tensor import FakeTensorMode
 
-from mimir_frontend.utils import model_to_mimir
+from mimir_frontend.io import model_to_mimir
 
 
 class AddReluModel(torch.nn.Module):

@@ -98,7 +98,7 @@ def benchmark_direct(args: argparse.Namespace) -> BenchmarkResult:
             pass
 
     import mimir_frontend.backend  # noqa: F401
-    from mimir_frontend.model_export import export_spec_from_module, load_python_module
+    from mimir_frontend.io import export_spec_from_module, load_python_module
 
     path = Path(args.model)
     try:

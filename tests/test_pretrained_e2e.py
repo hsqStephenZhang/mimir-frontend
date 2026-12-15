@@ -6,7 +6,7 @@ import shutil
 import pytest
 import torch
 
-from mimir_frontend.audit import AuditedMimirBackend
+from mimir_frontend.backend import AuditedMimirBackend
 
 pytestmark = [
     pytest.mark.pretrained,

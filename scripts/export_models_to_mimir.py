@@ -4,8 +4,7 @@ import argparse
 from pathlib import Path
 import sys
 
-from mimir_frontend.model_export import export_spec_from_module, load_python_module
-from mimir_frontend.utils import model_to_mimir
+from mimir_frontend.io import export_spec_from_module, load_python_module, model_to_mimir
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -43,11 +42,16 @@ def parse_args() -> argparse.Namespace:
         help="Override the compile phase declared by each model.",
     )
     parser.add_argument("--max-depth", type=int, default=100)
+    parser.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify that checked-in .mim files match freshly exported IR without writing.",
+    )
     parser.add_argument("--keep-going", action="store_true", help="Continue exporting other models after a failure.")
     return parser.parse_args()
 
 
-def export_one(path: Path, out_dir: Path, compile_phase: str | None, max_depth: int) -> Path:
+def export_one(path: Path, out_dir: Path, compile_phase: str | None, max_depth: int, *, check: bool = False) -> Path:
     module = load_python_module(path)
     spec = export_spec_from_module(module)
     ir = model_to_mimir(
@@ -59,6 +63,12 @@ def export_one(path: Path, out_dir: Path, compile_phase: str | None, max_depth: 
     )
 
     out_path = out_dir / f"{spec.name}.mim"
+    if check:
+        if not out_path.is_file():
+            raise RuntimeError(f"missing exported MimIR file: {out_path}")
+        if out_path.read_text() != ir:
+            raise RuntimeError(f"exported MimIR file is out of date: {out_path}")
+        return out_path
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(ir)
     return out_path
@@ -74,8 +84,9 @@ def main() -> int:
     failures = []
     for path in files:
         try:
-            out_path = export_one(path, args.out_dir, args.compile_phase, args.max_depth)
-            print(f"{path} -> {out_path}")
+            out_path = export_one(path, args.out_dir, args.compile_phase, args.max_depth, check=args.check)
+            verb = "verified" if args.check else "exported"
+            print(f"{verb}: {path} -> {out_path}")
         except Exception as exc:
             failures.append((path, exc))
             print(f"failed to export {path}: {exc}", file=sys.stderr)

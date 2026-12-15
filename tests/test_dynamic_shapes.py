@@ -11,7 +11,7 @@ import torch
 from torch import nn
 
 import mimir_frontend.backend  # noqa: F401  (registers the "mimir" backend)
-from mimir_frontend.symbols import is_sym_placeholder, placeholder_value, symbol_dim, symbol_names
+from mimir_frontend.ir import is_sym_placeholder, placeholder_value, symbol_dim, symbol_names
 
 pytestmark = pytest.mark.skipif(shutil.which("clang") is None, reason="clang not on PATH")
 

@@ -2,7 +2,7 @@ from pathlib import Path
 import subprocess
 import sys
 
-from mimir_frontend.model_export import export_spec_from_module, load_python_module
+from mimir_frontend.io import export_spec_from_module, load_python_module
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

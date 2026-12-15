@@ -1,8 +1,7 @@
 import mim
-import pytest
 
-from mimir_frontend.translator import FXGraphTranslator
-from mimir_frontend import expr
+from mimir_frontend.frontend import FXGraphTranslator
+from mimir_frontend.ir import expr
 from mim._plugins.tensor import tensor
 
 def make_world() -> mim.World:

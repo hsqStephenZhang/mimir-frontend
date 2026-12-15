@@ -4,11 +4,8 @@ import argparse
 from dataclasses import dataclass
 from pathlib import Path
 import re
-import sys
-import traceback
 
-from mimir_frontend.model_export import export_spec_from_module, load_python_module
-from mimir_frontend.utils import model_to_mimir
+from mimir_frontend.io import export_spec_from_module, load_python_module, model_to_mimir
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]

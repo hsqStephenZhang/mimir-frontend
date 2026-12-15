@@ -1,6 +1,6 @@
 import torch
 
-from mimir_frontend.model_export import export
+from mimir_frontend.io import export
 
 
 class TinyAttention(torch.nn.Module):
@@ -25,6 +25,6 @@ export_to_mim = export(TinyAttention(), input_shapes=[(4, 8)], name="tiny_attent
 
 
 if __name__ == "__main__":
-    from mimir_frontend.model_export import run_spec_with_mimir
+    from mimir_frontend.io import run_spec_with_mimir
 
     run_spec_with_mimir(export_to_mim)

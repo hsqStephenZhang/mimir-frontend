@@ -5,15 +5,20 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "mimir-frontend"
 version = "0.1.0"
+description = "PyTorch FX importer and torch.compile backend for MimIR"
+readme = "README.md"
+license = { file = "LICENSE" }
 requires-python = ">=3.14"
 dependencies = [
     "torch",
     "mim",
-    "pytest",
     "numpy>=2.4.6",
-    "pyyaml",
-    "einops",
 ]
+
+[project.urls]
+Homepage = "https://github.com/mimir/mimir-frontend"
+Repository = "https://github.com/mimir/mimir-frontend"
+Issues = "https://github.com/mimir/mimir-frontend/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
@@ -26,6 +31,7 @@ mim = { path = "MimIR/build/mim_py_stage/main" }
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src", "tests"]
 norecursedirs = ["KernelBench"]
 markers = [
     "slow: end-to-end model tests with substantial native compilation",
@@ -36,7 +42,26 @@ markers = [
 python = ".venv"
 python-version = "3.14"
 
+[tool.ruff]
+target-version = "py314"
+line-length = 110
+exclude = [
+    "MimIR",
+    "KernelBench",
+    "models/mim",
+]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
+
 [dependency-groups]
 dev = [
     "libclang>=18.1.1",
+    "pytest>=8.0",
+    "pyyaml>=6.0",
+    "ruff>=0.9",
+]
+bench = [
+    "einops>=0.8",
+    "pyyaml>=6.0",
 ]

@@ -2,7 +2,7 @@ import json
 
 import torch
 
-from mimir_frontend.audit import AuditedMimirBackend
+from mimir_frontend.backend import AuditedMimirBackend
 
 
 def test_audited_backend_records_partition_inventory_and_timings(tmp_path):

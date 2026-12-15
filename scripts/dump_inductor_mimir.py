@@ -7,7 +7,7 @@ import tempfile
 
 import mim
 
-from mimir_frontend.inductor_readable import (
+from mimir_frontend.io import (
     DEFAULT_INDUCTOR_LOG_ROOT,
     translate_inductor_readable,
     translate_inductor_readable_prefix,

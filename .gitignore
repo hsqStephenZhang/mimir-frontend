@@ -1,2 +1,29 @@
+# Byte-compiled / caches
 **/__pycache__/
-mim_debug
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+pytest-results.xml
+
+# Virtual environments & packaging
+.venv/
+build/
+dist/
+*.egg-info/
+
+# Compiler / JIT / debug artifacts
+mim_debug/
+.ci-cache/
+*.ll
+*.so
+*.dylib
+*.dll
+
+# Local MimIR CMake build trees
+MimIR/build*/
+
+# Editor & OS files
+.vscode/
+.idea/
+.DS_Store

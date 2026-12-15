@@ -3,7 +3,7 @@ import torch
 from torch import fx
 from torch._subclasses.fake_tensor import FakeTensorMode
 
-from mimir_frontend.inductor_readable import make_mimir_inputs_from_annotations, make_world
+from mimir_frontend.io import make_mimir_inputs_from_annotations, make_world
 
 
 def make_graph_module(source: str) -> fx.GraphModule:
@@ -19,7 +19,7 @@ def tensor_shape_values(tensor_def):
 
 
 def tensor_shape_defs(tensor_def):
-    from mimir_frontend.translator import FXGraphTranslator
+    from mimir_frontend.frontend import FXGraphTranslator
 
     parts = FXGraphTranslator(tensor_def.world()).ops.tensor_type_parts(tensor_def.type())
     return [] if parts is None else parts[0]
